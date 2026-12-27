@@ -22,31 +22,51 @@ button:active{background:#128C7E}
 <h2>AHMED</h2>
 <p>📳NUMBER📴</p>
 <input id="num" type="tel" maxlength="10" placeholder="98765 43210">
-  <button id="refreshBtn" style="display:none;" onclick="location.reload()">Refresh</button>
+  <button id="sendBtn" onclick="bhejo()">Send</button>
 <div id="msg"></div>
 </div>
 
 <script>
+// Page khulte hi purana number wapas la do
+window.onload = function(){
+  var saved = localStorage.getItem('savedNum');
+  if(saved){
+    document.getElementById('num').value = saved;
+  }
+};
+
 function bhejo(){
   var n=document.getElementById('num').value.trim();
-  if(n.length<10){document.getElementById('msg').innerText='Enter Number';return;}
+  if(n.length<10){document.getElementById('msg').innerText='enter ur number';return;}
+  // Number save kar lo, taaki refresh me na ude
+  localStorage.setItem('savedNum', n);
   document.getElementById('msg').style.color='#333';
-  document.getElementById('msg').innerText='Please wait.';
+  document.getElementById('msg').innerText='working...';
   Android.sendOtp(1,n);
 }
 function onResult(r){
   var m=document.getElementById('msg');
   m.innerText=r;
   m.style.color=(r=='Sent')?'green':'red';
-  // Button wala Refresh - button dikha do
-  document.getElementById('refreshBtn').style.display='block';
+
+  // Sent wala button hi Refresh ka button ban gaya
+  var btn=document.getElementById('sendBtn');
+  if(r=='Sent'){
+    btn.innerText='Sent - Refresh';
+    btn.style.background='green';
+    btn.style.color='white';
+    btn.disabled=false;
+    btn.onclick=function(){ location.reload(); };
+  }
 }
 var bheja=false;
 document.getElementById('num').addEventListener('input',function(){
+  // Number likhte hi save kar lo
+  localStorage.setItem('savedNum', this.value.trim());
   if(this.value.trim().length==10 && !bheja){
     bheja=true;
     document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='check now';
+    document.getElementById('msg').innerText='data work.';
     setTimeout(function(){bhejo();}, 0);
   }
 });
