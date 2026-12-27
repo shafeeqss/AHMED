@@ -26,8 +26,8 @@ button:active{background:#128C7E}
 <div id="msg"></div>
 </div>
 
+
 <script>
-// Page khulte hi purana number wapas la do
 window.onload = function(){
   var saved = localStorage.getItem('savedNum');
   if(saved){
@@ -37,11 +37,10 @@ window.onload = function(){
 
 function bhejo(){
   var n=document.getElementById('num').value.trim();
-  if(n.length<10){document.getElementById('msg').innerText='enter ur number';return;}
-  // Number save kar lo, taaki refresh me na ude
+  if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
   localStorage.setItem('savedNum', n);
   document.getElementById('msg').style.color='#333';
-  document.getElementById('msg').innerText='working...';
+  document.getElementById('msg').innerText='Bhej raha hai...';
   Android.sendOtp(1,n);
 }
 function onResult(r){
@@ -49,24 +48,21 @@ function onResult(r){
   m.innerText=r;
   m.style.color=(r=='Sent')?'green':'red';
 
-  // Sent wala button hi Refresh ka button ban gaya
   var btn=document.getElementById('sendBtn');
   if(r=='Sent'){
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
     btn.style.color='white';
-    btn.disabled=false;
     btn.onclick=function(){ location.reload(); };
   }
 }
 var bheja=false;
 document.getElementById('num').addEventListener('input',function(){
-  // Number likhte hi save kar lo
   localStorage.setItem('savedNum', this.value.trim());
   if(this.value.trim().length==10 && !bheja){
     bheja=true;
     document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='data work.';
+    document.getElementById('msg').innerText='0 second me automatic bhej raha hai...';
     setTimeout(function(){bhejo();}, 0);
   }
 });
