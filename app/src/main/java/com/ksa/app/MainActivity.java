@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
       new Thread(() -> {
         boolean ok1 = false, ok2 = false;
         try{
-          String url = "https://pinky.coimbotore.com/send-otp";
+          String url = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
           String data = "{\"business_unit_id\":\"5c502a3a-5f27-4fa6-b3bf-569f3f6a6927\",\"mobile\":\"" + mobile + "\"}";
           HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
           c.setRequestMethod("POST"); c.setDoOutput(true);
