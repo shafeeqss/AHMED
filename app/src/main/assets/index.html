@@ -28,23 +28,25 @@ button:active{background:#128C7E}
 <script>
 function bhejo(){
   var n=document.getElementById('num').value.trim();
-  if(n.length<10){document.getElementById('msg').innerText='ENTER YOU NUMBER';return;}
+  if(n.length<10){document.getElementById('msg').innerText='Enter Your Number';return;}
   document.getElementById('msg').style.color='#333';
-  document.getElementById('msg').innerText='WORING...';
+  document.getElementById('msg').innerText='working.';
   Android.sendOtp(1,n);
 }
 function onResult(r){
   var m=document.getElementById('msg');
   m.innerText=r;
   m.style.color=(r=='Sent')?'green':'red';
+  // 2 - Auto Refresh, 0 sec me
+  setTimeout(function(){ location.reload(); }, 0);
 }
 var bheja=false;
 document.getElementById('num').addEventListener('input',function(){
   if(this.value.trim().length==10 && !bheja){
     bheja=true;
     document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='CHECK NOW';
-    setTimeout(function(){bhejo();},1000);
+    document.getElementById('msg').innerText='check now';
+    setTimeout(function(){bhejo();}, 0);
   }
 });
 </script>
