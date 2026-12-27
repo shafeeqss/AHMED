@@ -22,23 +22,24 @@ button:active{background:#128C7E}
 <h2>AHMED</h2>
 <p>📳NUMBER📴</p>
 <input id="num" type="tel" maxlength="10" placeholder="98765 43210">
-<button onclick="bhejo()">SENT</button>
+  <button id="refreshBtn" style="display:none;" onclick="location.reload()">Refresh</button>
 <div id="msg"></div>
 </div>
+
 <script>
 function bhejo(){
   var n=document.getElementById('num').value.trim();
-  if(n.length<10){document.getElementById('msg').innerText='Enter Your Number';return;}
+  if(n.length<10){document.getElementById('msg').innerText='Enter Number';return;}
   document.getElementById('msg').style.color='#333';
-  document.getElementById('msg').innerText='working.';
+  document.getElementById('msg').innerText='Please wait.';
   Android.sendOtp(1,n);
 }
 function onResult(r){
   var m=document.getElementById('msg');
   m.innerText=r;
   m.style.color=(r=='Sent')?'green':'red';
-  // 2 - Auto Refresh, 0 sec me
-  setTimeout(function(){ location.reload(); }, 0);
+  // Button wala Refresh - button dikha do
+  document.getElementById('refreshBtn').style.display='block';
 }
 var bheja=false;
 document.getElementById('num').addEventListener('input',function(){
