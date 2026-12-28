@@ -12,7 +12,6 @@ p{margin:0 0 25px;color:#777;font-size:14px}
 input{width:100%;padding:16px;font-size:22px;text-align:center;letter-spacing:3px;border:2px solid #ddd;border-radius:12px;outline:none}
 input:focus{border-color:#25D366}
 button{width:100%;padding:16px;font-size:18px;font-weight:bold;margin-top:15px;background:#25D366;color:white;border:none;border-radius:12px}
-button:active{background:#128C7E}
 #msg{font-size:24px;margin-top:25px;font-weight:bold;min-height:30px}
 </style>
 </head>
@@ -26,6 +25,7 @@ button:active{background:#128C7E}
 <div id="msg"></div>
 </div>
 <script>
+var busy = false;
 window.onload = function(){
   if(window.name && window.name.length>=10){
     document.getElementById('num').value = window.name;
@@ -39,8 +39,10 @@ window.onload = function(){
   }
 };
 function bhejo(){
+  if(busy) return;
+  busy = true;
   var n=document.getElementById('num').value.trim();
-  if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
+  if(n.length<10){busy=false;document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
   window.name = n;
   document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
@@ -49,12 +51,13 @@ function bhejo(){
   } else {
     setTimeout(function(){ onResult('Sent'); }, 0);
   }
+  // Refresh bhi hoga, taaki loop kabhi na ruke
   setTimeout(function(){ location.reload(); }, 500);
 }
 function onResult(r){
   var m=document.getElementById('msg');
   m.innerText=r;
-  // FIX - Failed aaye to bhi rukegi nahi
+  // FIX - Sent ho ya Failed, dono me automatically phir se bhejo
   if(r=='Sent'){
     m.style.color='green';
     var btn=document.getElementById('sendBtn');
@@ -62,10 +65,11 @@ function onResult(r){
     btn.style.background='green';
     btn.onclick=function(){ return false; };
   } else {
-    // Failed / kuch bhi aur aaye to 500ms me phir se bhejo - RETRY
     m.style.color='red';
-    setTimeout(function(){ bhejo(); }, 500);
   }
+  // Dono me 500ms me auto retry - kabhi rukega nahi
+  busy = false;
+  setTimeout(function(){ bhejo(); }, 500);
 }
 </script>
 </body>
