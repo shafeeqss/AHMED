@@ -45,7 +45,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    public static void main(String[] args) {
+    class Main {
+}
         String mobile = "YOUR_NUMBER";
 
         // API 1
