@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.webkit.*;
 import java.io.*;
 import java.net.*;
+import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
   WebView web;
   protected void onCreate(Bundle b){
@@ -16,7 +17,10 @@ public class MainActivity extends Activity {
   }
   class Bridge {
     @JavascriptInterface
-    public class Main {
+    
+
+
+ public class Main {
 
     static void callApi(String url, String data, String[][] headers) {
         try {
