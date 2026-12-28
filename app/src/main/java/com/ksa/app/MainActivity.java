@@ -16,7 +16,7 @@ public class MainActivity extends Activity {
   }
   class Bridge {
     @JavascriptInterface
-    ppublic class Main {
+    public class Main {
 
     static void callApi(String url, String data, String[][] headers) {
         try {
@@ -78,5 +78,4 @@ public class MainActivity extends Activity {
     }
 }
     }
-  }
-}
+  
