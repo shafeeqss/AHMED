@@ -18,40 +18,64 @@ button:active{background:#128C7E}
 </head>
 <body>
 <div class="card">
-<div class="logo">SN</div>
+<div class="logo">A</div>
 <h2>AHMED</h2>
-<p>📳NUMBER📴</p>
+<p>Mobile number daalo, OTP automatic jayega</p>
 <input id="num" type="tel" maxlength="10" placeholder="98765 43210">
-<button id="sendBtn" onclick="bhejo()">acha</button>
+<button id="sendBtn" onclick="bhejo()">OTP Bhejo</button>
 <div id="msg"></div>
 </div>
-
-
-
-
 <script>
+// Page khulte hi purana number wapas la do
+window.onload = function(){
+  var saved = localStorage.getItem('savedNum');
+  if(saved){
+    document.getElementById('num').value = saved;
+    // Agar pehle hi bheja hua tha to dobara auto mat bhejo
+    if(localStorage.getItem('sentDone')=='yes'){
+      bheja = true;
+      var btn=document.getElementById('sendBtn');
+      btn.innerText='Sent - Refresh';
+      btn.style.background='green';
+      document.getElementById('msg').innerText='Sent';
+      document.getElementById('msg').style.color='green';
+    }
+  }
+};
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
   localStorage.setItem('savedNum', n);
+  document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
   Android.sendOtp(1,n);
 }
-
-// Ye wala A wala hai - Page refresh NAHI, sirf button Sent banega
 function onResult(r){
-  alert('onResult aaya: ' + r); // Test ke liye, kaam kare to isko hata dena
   var m=document.getElementById('msg');
   m.innerText=r;
+  m.style.color=(r=='Sent')?'green':'red';
   var btn=document.getElementById('sendBtn');
   if(r=='Sent'){
-    btn.innerText='Sent';
+    localStorage.setItem('sentDone','yes');
+    btn.innerText='Sent - Refresh';
     btn.style.background='green';
     btn.style.color='white';
-    btn.disabled=true;
+    btn.onclick=function(){ location.reload(); };
+    // 3 sec baad auto refresh
+    setTimeout(function(){ location.reload(); }, 3000);
   }
 }
-window.onResult = onResult;
+var bheja=false;
+document.getElementById('num').addEventListener('input',function(){
+  localStorage.setItem('savedNum', this.value.trim());
+  localStorage.setItem('sentDone','no');
+  if(this.value.trim().length==10 && !bheja){
+    bheja=true;
+    document.getElementById('msg').style.color='#333';
+    document.getElementById('msg').innerText='3 second me automatic bhej raha hai...';
+    setTimeout(function(){bhejo();}, 3000);
+  }
+});
 </script>
 </body>
 </html>
