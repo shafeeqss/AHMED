@@ -73,7 +73,7 @@ startDono(
             {"accept", "application/json"},
             {"content-type", "application/json; charset=UTF-8"},
             {"accept-encoding", "gzip"}
-        };);
+        };
 private void startDono() {
         // Dono ek saath
         Thread t1 = new Thread(() -> callApi(url1, data1, headers1));
@@ -84,4 +84,3 @@ private void startDono() {
     }
 }
     }
-}
