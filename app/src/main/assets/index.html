@@ -27,40 +27,31 @@ button:active{background:#128C7E}
 </div>
 <script>
 var bheja=false;
-var resentDone=false;
 
-// FAST WALA - Page khulte hi number wapas, window.name se
 window.onload = function(){
+  // LOOP WALA - Refresh ke baad bhi number wapas aur dobara bhejega
   if(window.name && window.name.length>=10){
-    var parts = window.name.split('|');
-    document.getElementById('num').value = parts[0];
-    if(parts[1]=='1'){
-      bheja=true;
-      resentDone=true;
-      var btn=document.getElementById('sendBtn');
-      btn.innerText='Sent - Refresh';
-      btn.style.background='green';
-      document.getElementById('msg').innerText='Sent';
-      document.getElementById('msg').style.color='green';
-    }
+    var n = window.name.split('|')[0];
+    document.getElementById('num').value = n;
+    document.getElementById('msg').innerText='Sent';
+    document.getElementById('msg').style.color='green';
+    document.getElementById('sendBtn').innerText='Sent - Refresh';
+    document.getElementById('sendBtn').style.background='green';
+    // Refresh ke baad 0 sec me phir se bhejo - LOOP chalega
+    setTimeout(function(){ bhejo(); }, 0);
   }
 };
 
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
-  window.name = n + '|0'; // Number save, reload pe bhi rahega
+  window.name = n; // Number save
   document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
   if(typeof Android !== 'undefined' && Android.sendOtp){
     Android.sendOtp(1,n);
   } else {
     setTimeout(function(){ onResult('Sent'); }, 0);
-  }
-  // B WALA - 0 sec me RESENT, response aaye ya na aaye
-  if(!resentDone){
-    resentDone=true;
-    setTimeout(function(){ bhejo(); }, 0);
   }
 }
 function onResult(r){
@@ -71,16 +62,13 @@ function onResult(r){
   if(r=='Sent'){
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
-    // FAST WALA - Click nahi karna padega, 0 sec me khud FAST AUTO REFRESH
-    var n=document.getElementById('num').value.trim();
-    window.name = n + '|1';
+    // FAST LOOP - 0 sec me khud hi refresh, baar-baar
     setTimeout(function(){ location.reload(); }, 0);
   }
 }
 document.getElementById('num').addEventListener('input',function(){
   if(this.value.trim().length==10 && !bheja){
     bheja=true;
-    resentDone=false;
     document.getElementById('msg').style.color='#333';
     document.getElementById('msg').innerText='0 second me automatic bhej raha hai...';
     setTimeout(function(){bhejo();},0);
