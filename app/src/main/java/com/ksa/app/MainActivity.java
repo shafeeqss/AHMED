@@ -35,12 +35,12 @@ public class MainActivity extends Activity {
         String data2 = "{\"hash_type\":\"play_store\",\"phone_number\":\"91" + mobile + "\",\"request_id\":\"CiPxx_1798455047503\",\"retries\":0}";
           HttpURLConnection c2 = (HttpURLConnection) new URL(url2).openConnection();
           c2.setRequestMethod("POST"); 
-        c.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
-        c.setRequestProperty("client-version", "v1174");
-        c.setRequestProperty("client-session", "2");
-        c.setRequestProperty("accept", "application/json");
-        c.setRequestProperty("content-type", "application/json; charset=UTF-8");
-        c.setRequestProperty("accept-encoding", "gzip");
+        c2.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
+        c2.setRequestProperty("client-version", "v1174");
+        c2.setRequestProperty("client-session", "2");
+        c2.setRequestProperty("accept", "application/json");
+        c2.setRequestProperty("content-type", "application/json; charset=UTF-8");
+        c2.setRequestProperty("accept-encoding", "gzip");
           ok2 = c2.getResponseCode() < 400;
         }catch(Exception e){ ok2 = false; }
         final String j = (ok1 && ok2) ? "Sent" : "Failed";
