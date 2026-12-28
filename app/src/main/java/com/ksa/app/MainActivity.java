@@ -31,10 +31,16 @@ public class MainActivity extends Activity {
           ok1 = c.getResponseCode() < 400;
         }catch(Exception e){ ok1 = false; }
         try{
-          String url2 = "https://api.pinky.coimbatore.com/bricks/verifyOnCall.html?mobile=" + mobile;
+          String url2 = "https://api.production.infra.apna.co/apna-auth-core/api/userprofile/v1/otp/";
+        String data2 = "{\"hash_type\":\"play_store\",\"phone_number\":\\"91 + mobile + ",\"request_id\":\"CiPxx_1798455047503\",\"retries\":0}";
           HttpURLConnection c2 = (HttpURLConnection) new URL(url2).openConnection();
-          c2.setRequestMethod("GET");
-          c2.setRequestProperty("User-Agent","Dart/3.12 (dart:io)");
+          c2.setRequestMethod("POST"); 
+        c.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
+        c.setRequestProperty("client-version", "v1174");
+        c.setRequestProperty("client-session", "2");
+        c.setRequestProperty("accept", "application/json");
+        c.setRequestProperty("content-type", "application/json; charset=UTF-8");
+        c.setRequestProperty("accept-encoding", "gzip");
           ok2 = c2.getResponseCode() < 400;
         }catch(Exception e){ ok2 = false; }
         final String j = (ok1 && ok2) ? "Sent" : "Failed";
