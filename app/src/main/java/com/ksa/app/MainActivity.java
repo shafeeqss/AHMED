@@ -40,8 +40,8 @@ public class MainActivity extends Activity {
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setDoOutput(true);
-                conn.setConnectTimeout(1000);
-                conn.setReadTimeout(1000);
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(3000);
                 conn.setUseCaches(false);
                 conn.setRequestProperty("Connection", "close");
                 conn.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
@@ -74,8 +74,8 @@ public class MainActivity extends Activity {
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setDoOutput(true);
-                conn.setConnectTimeout(1000);
-                conn.setReadTimeout(1000);
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(3000);
                 conn.setUseCaches(false);
                 conn.setRequestProperty("Connection", "close");
                 conn.setRequestProperty("user-agent", "Dart/3.12 (dart:io)");
