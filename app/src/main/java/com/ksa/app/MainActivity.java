@@ -48,7 +48,6 @@ public class MainActivity extends Activity {
     class Main {
 }
         String mobile = "YOUR_NUMBER";
-startDono(
         // API 1
   private void startDono() {
         String url1 = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
@@ -75,7 +74,6 @@ startDono(
             {"content-type", "application/json; charset=UTF-8"},
             {"accept-encoding", "gzip"}
         };
-private void startDono() {
         // Dono ek saath
         Thread t1 = new Thread(() -> callApi(url1, data1, headers1));
         Thread t2 = new Thread(() -> callApi(url2, data2, headers2));
