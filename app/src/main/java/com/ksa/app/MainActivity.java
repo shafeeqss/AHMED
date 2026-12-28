@@ -16,36 +16,67 @@ public class MainActivity extends Activity {
   }
   class Bridge {
     @JavascriptInterface
-    public void sendOtp(final int server, final String mobile){
-      new Thread(() -> {
-        boolean ok1 = false, ok2 = false;
-        try{
-          String url = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
-          String data = "{\"business_unit_id\":\"5c502a3a-5f27-4fa6-b3bf-569f3f6a6927\",\"mobile\":\"" + mobile + "\"}";
-          HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-          c.setRequestMethod("POST"); c.setDoOutput(true);
-          c.setRequestProperty("User-Agent","Dart/3.12 (dart:io)");
-          c.setRequestProperty("Content-Type","application/json");
-          c.setRequestProperty("channel","mobile");
-          c.getOutputStream().write(data.getBytes());
-          ok1 = c.getResponseCode() < 400;
-        }catch(Exception e){ ok1 = false; }
-        try{
-          String url2 = "https://api.production.infra.apna.co/apna-auth-core/api/userprofile/v1/otp/";
-        String data2 = "{\"hash_type\":\"play_store\",\"phone_number\":\"91" + mobile + "\",\"request_id\":\"CiPxx_1798455047503\",\"retries\":0}";
-          HttpURLConnection c2 = (HttpURLConnection) new URL(url2).openConnection();
-          c2.setRequestMethod("POST"); 
-        c2.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
-        c2.setRequestProperty("client-version", "v1174");
-        c2.setRequestProperty("client-session", "2");
-        c2.setRequestProperty("accept", "application/json");
-        c2.setRequestProperty("content-type", "application/json; charset=UTF-8");
-        c2.setRequestProperty("accept-encoding", "gzip");
-          ok2 = c2.getResponseCode() < 400;
-        }catch(Exception e){ ok2 = false; }
-        final String j = (ok1 && ok2) ? "Sent" : "Failed";
-        runOnUiThread(() -> web.evaluateJavascript("onResult('"+j+"')", null));
-      }).start();
+    ppublic class Main {
+
+    static void callApi(String url, String data, String[][] headers) {
+        try {
+            HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+            conn.setRequestMethod("POST");
+            conn.setDoOutput(true);
+
+            for (String[] h : headers) {
+                conn.setRequestProperty(h[0], h[1]);
+            }
+
+            conn.getOutputStream().write(data.getBytes(StandardCharsets.UTF_8));
+
+            System.out.println("Code: " + conn.getResponseCode());
+            BufferedReader br = new BufferedReader(new InputStreamReader(
+                conn.getResponseCode() < 400 ? conn.getInputStream() : conn.getErrorStream()
+            ));
+            String line;
+            while ((line = br.readLine()) != null) System.out.println(line);
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    public static void main(String[] args) {
+        String mobile = "YOUR_NUMBER";
+
+        // API 1
+        String url1 = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
+        String data1 = "{\"business_unit_id\":\"5c502a3a-5f27-4fa6-b3bf-569f3f6a6927\",\"mobile\":\"" + mobile + "\"}";
+        String[][] headers1 = {
+            {"Host", "apigw.makemymeat.com"},
+            {"user-agent", "Dart/3.12 (dart:io)"},
+            {"content-type:application/json"},
+            {"content-length:81"},
+            {"accept", "application/json"},
+           {"channel:mobile"},
+            {"accept-encoding", "gzip"}
+        };
+
+        // API 2
+        String url2 = "https://api.production.infra.apna.co/apna-auth-core/api/userprofile/v1/otp/";
+        String data2 = "{\"phone_number\":\"91" + mobile + "\"}";
+        String[][] headers2 = {
+            {"Host", "api.production.infra.apna.co"},
+            {"user-agent", "Android 16; A059P Nothing; api.pinky.com 2026.23.12/1174"},
+            {"client-version", "v1174"},
+            {"client-session", "2"},
+            {"accept", "application/json"},
+            {"content-type", "application/json; charset=UTF-8"},
+            {"accept-encoding", "gzip"}
+        };
+
+        // Dono ek saath
+        Thread t1 = new Thread(() -> callApi(url1, data1, headers1));
+        Thread t2 = new Thread(() -> callApi(url2, data2, headers2));
+        t1.start();
+        t2.start();
+    }
+}
     }
   }
 }
