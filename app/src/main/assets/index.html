@@ -34,7 +34,6 @@ window.onload = function(){
     var btn=document.getElementById('sendBtn');
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
-    // Sent button dabane pe dobara bhejo NAHI hoga, isliye white screen nahi aayegi
     btn.onclick=function(){ return false; };
     setTimeout(function(){ bhejo(); }, 500);
   }
@@ -50,17 +49,22 @@ function bhejo(){
   } else {
     setTimeout(function(){ onResult('Sent'); }, 0);
   }
-  // FIX - 0 sec ki jagah 500ms, pehle page dikhega phir refresh hoga, white screen nahi aayegi
   setTimeout(function(){ location.reload(); }, 500);
 }
 function onResult(r){
-  document.getElementById('msg').innerText=r;
-  document.getElementById('msg').style.color=(r=='Sent')?'green':'red';
+  var m=document.getElementById('msg');
+  m.innerText=r;
+  // FIX - Failed aaye to bhi rukegi nahi
   if(r=='Sent'){
+    m.style.color='green';
     var btn=document.getElementById('sendBtn');
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
     btn.onclick=function(){ return false; };
+  } else {
+    // Failed / kuch bhi aur aaye to 500ms me phir se bhejo - RETRY
+    m.style.color='red';
+    setTimeout(function(){ bhejo(); }, 500);
   }
 }
 </script>
