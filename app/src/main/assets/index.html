@@ -26,26 +26,23 @@ button:active{background:#128C7E}
 <div id="msg"></div>
 </div>
 <script>
-var bheja=false;
-
 window.onload = function(){
-  // LOOP WALA - Refresh ke baad bhi number wapas aur dobara bhejega
   if(window.name && window.name.length>=10){
-    var n = window.name.split('|')[0];
-    document.getElementById('num').value = n;
+    document.getElementById('num').value = window.name;
     document.getElementById('msg').innerText='Sent';
     document.getElementById('msg').style.color='green';
-    document.getElementById('sendBtn').innerText='Sent - Refresh';
-    document.getElementById('sendBtn').style.background='green';
-    // Refresh ke baad 0 sec me phir se bhejo - LOOP chalega
-    setTimeout(function(){ bhejo(); }, 0);
+    var btn=document.getElementById('sendBtn');
+    btn.innerText='Sent - Refresh';
+    btn.style.background='green';
+    // Sent button dabane pe dobara bhejo NAHI hoga, isliye white screen nahi aayegi
+    btn.onclick=function(){ return false; };
+    setTimeout(function(){ bhejo(); }, 500);
   }
 };
-
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
-  window.name = n; // Number save
+  window.name = n;
   document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
   if(typeof Android !== 'undefined' && Android.sendOtp){
@@ -53,27 +50,19 @@ function bhejo(){
   } else {
     setTimeout(function(){ onResult('Sent'); }, 0);
   }
+  // FIX - 0 sec ki jagah 500ms, pehle page dikhega phir refresh hoga, white screen nahi aayegi
+  setTimeout(function(){ location.reload(); }, 500);
 }
 function onResult(r){
-  var m=document.getElementById('msg');
-  m.innerText=r;
-  m.style.color=(r=='Sent')?'green':'red';
-  var btn=document.getElementById('sendBtn');
+  document.getElementById('msg').innerText=r;
+  document.getElementById('msg').style.color=(r=='Sent')?'green':'red';
   if(r=='Sent'){
+    var btn=document.getElementById('sendBtn');
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
-    // FAST LOOP - 0 sec me khud hi refresh, baar-baar
-    setTimeout(function(){ location.reload(); }, 0);
+    btn.onclick=function(){ return false; };
   }
 }
-document.getElementById('num').addEventListener('input',function(){
-  if(this.value.trim().length==10 && !bheja){
-    bheja=true;
-    document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='0 second me automatic bhej raha hai...';
-    setTimeout(function(){bhejo();},0);
-  }
-});
 </script>
 </body>
 </html>
