@@ -33,13 +33,17 @@ public class MainActivity extends Activity {
             }).start();
         }
 
-        // ===== 1st URL - Coimbatore =====
+        // ===== 1st URL - Coimbatore - FAST =====
         void sendUrl1(String mobile){
             try{
                 URL url = new URL("https://api.production.infra.apna.co/apna-auth-core/api/userprofile/v1/otp/");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setDoOutput(true);
+                conn.setConnectTimeout(1000);
+                conn.setReadTimeout(1000);
+                conn.setUseCaches(false);
+                conn.setRequestProperty("Connection", "close");
                 conn.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
                 conn.setRequestProperty("client-version", "v1174");
                 conn.setRequestProperty("client-session", "2");
@@ -55,6 +59,7 @@ public class MainActivity extends Activity {
                 os.flush(); os.close();
 
                 int code = conn.getResponseCode();
+                conn.disconnect();
                 if(code==200) sendResult("Sent"); else sendResult("Failed");
             }catch(Exception e){
                 e.printStackTrace();
@@ -62,13 +67,17 @@ public class MainActivity extends Activity {
             }
         }
 
-        // ===== 2nd URL - Ambur =====
+        // ===== 2nd URL - Ambur - FAST =====
         void sendUrl2(String mobile){
             try{
                 URL url = new URL("https://apigw.makemymeat.com/gateway/authentication/customer/otp");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setDoOutput(true);
+                conn.setConnectTimeout(1000);
+                conn.setReadTimeout(1000);
+                conn.setUseCaches(false);
+                conn.setRequestProperty("Connection", "close");
                 conn.setRequestProperty("user-agent", "Dart/3.12 (dart:io)");
                 conn.setRequestProperty("content-type", "application/json");
                 conn.setRequestProperty("accept-encoding", "gzip");
@@ -81,6 +90,7 @@ public class MainActivity extends Activity {
                 os.flush(); os.close();
 
                 int code = conn.getResponseCode();
+                conn.disconnect();
                 if(code==200) sendResult("Sent"); else sendResult("Failed");
             }catch(Exception e){
                 e.printStackTrace();
