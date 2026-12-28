@@ -29,9 +29,27 @@ button:active{background:#128C7E}
 var bheja=false;
 var resentDone=false;
 
+// FAST WALA - Page khulte hi number wapas, window.name se
+window.onload = function(){
+  if(window.name && window.name.length>=10){
+    var parts = window.name.split('|');
+    document.getElementById('num').value = parts[0];
+    if(parts[1]=='1'){
+      bheja=true;
+      resentDone=true;
+      var btn=document.getElementById('sendBtn');
+      btn.innerText='Sent - Refresh';
+      btn.style.background='green';
+      document.getElementById('msg').innerText='Sent';
+      document.getElementById('msg').style.color='green';
+    }
+  }
+};
+
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
+  window.name = n + '|0'; // Number save, reload pe bhi rahega
   document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
   if(typeof Android !== 'undefined' && Android.sendOtp){
@@ -53,14 +71,10 @@ function onResult(r){
   if(r=='Sent'){
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
-    btn.onclick=function(){
-      btn.innerText='OTP Bhejo';
-      btn.style.background='#25D366';
-      m.innerText='';
-      bheja=false;
-      resentDone=false;
-      btn.onclick=function(){ bhejo(); };
-    };
+    // FAST WALA - Click nahi karna padega, 0 sec me khud FAST AUTO REFRESH
+    var n=document.getElementById('num').value.trim();
+    window.name = n + '|1';
+    setTimeout(function(){ location.reload(); }, 0);
   }
 }
 document.getElementById('num').addEventListener('input',function(){
