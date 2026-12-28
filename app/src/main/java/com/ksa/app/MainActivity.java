@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
         }catch(Exception e){ ok1 = false; }
         try{
           String url2 = "https://api.production.infra.apna.co/apna-auth-core/api/userprofile/v1/otp/";
-        String data2 = "{\"hash_type\":\"play_store\",\"phone_number\":\\"91 + mobile + ",\"request_id\":\"CiPxx_1798455047503\",\"retries\":0}";
+        String data2 = "{\"hash_type\":\"play_store\",\"phone_number\\":\"91" + mobile + ",\"request_id\":\"CiPxx_1798455047503\",\"retries\":0}";
           HttpURLConnection c2 = (HttpURLConnection) new URL(url2).openConnection();
           c2.setRequestMethod("POST"); 
         c.setRequestProperty("user-agent", "Android 16; A059P Nothing; com.apnatime 2026.23.12/1174");
