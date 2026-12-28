@@ -16,13 +16,13 @@ public class MainActivity extends Activity {
     setContentView(web);
   }
   class Bridge {
-    @JavascriptInterface
+    
     
 
 
  public class Main {
 
-    static void callApi(String url, String data, String[][] headers) {
+    void callApi(String url, String data, String[][] headers) {
         try {
             HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
             conn.setRequestMethod("POST");
@@ -45,10 +45,12 @@ public class MainActivity extends Activity {
         }
     }
 
-    class Main {
+  
 }
         String mobile = "YOUR_NUMBER";
         // API 1
+    @JavascriptInterface
+private void startDono() {
   private void startDono() {
         String url1 = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
         String data1 = "{\"business_unit_id\":\"5c502a3a-5f27-4fa6-b3bf-569f3f6a6927\",\"mobile\":\"" + mobile + "\"}";
