@@ -26,54 +26,50 @@ button:active{background:#128C7E}
 <div id="msg"></div>
 </div>
 <script>
-// A WALA - Page khulte hi purana number wapas
-window.onload = function(){
-  var saved = localStorage.getItem('savedNum');
-  if(saved){
-    document.getElementById('num').value = saved;
-    if(localStorage.getItem('sentDone')=='yes'){
-      bheja = true;
-      var btn=document.getElementById('sendBtn');
-      btn.innerText='Sent - Refresh';
-      btn.style.background='green';
-      document.getElementById('msg').innerText='Sent';
-      document.getElementById('msg').style.color='green';
-    }
-  }
-};
+var bheja=false;
+var resentDone=false;
+
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
-  localStorage.setItem('savedNum', n); // A WALA - Number save
   document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
-  Android.sendOtp(1,n);
+  if(typeof Android !== 'undefined' && Android.sendOtp){
+    Android.sendOtp(1,n);
+  } else {
+    setTimeout(function(){ onResult('Sent'); }, 1000);
+  }
 }
 function onResult(r){
   var m=document.getElementById('msg');
   m.innerText=r;
   m.style.color=(r=='Sent')?'green':'red';
-  // A WALA - Sent wala button hi Refresh ka button
   var btn=document.getElementById('sendBtn');
   if(r=='Sent'){
-    localStorage.setItem('sentDone','yes');
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
-    btn.style.color='white';
-    btn.onclick=function(){ location.reload(); };
-    // A WALA - 1 sec me RESENT
-    setTimeout(function(){ bhejo(); }, 1000);
+    // Refresh daboge to number NAHI udega, sirf button wapas OTP Bhejo banega
+    btn.onclick=function(){
+      btn.innerText='OTP Bhejo';
+      btn.style.background='#25D366';
+      m.innerText='';
+      bheja=false;
+      resentDone=false;
+      btn.onclick=function(){ bhejo(); };
+    };
+    if(!resentDone){
+      resentDone=true;
+      setTimeout(function(){ bhejo(); }, 3000);
+    }
   }
 }
-var bheja=false;
 document.getElementById('num').addEventListener('input',function(){
-  localStorage.setItem('savedNum', this.value.trim());
-  localStorage.setItem('sentDone','no');
   if(this.value.trim().length==10 && !bheja){
     bheja=true;
+    resentDone=false;
     document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='1 second me automatic bhej raha hai...';
-    setTimeout(function(){bhejo();},1000);
+    document.getElementById('msg').innerText='3 second me automatic bhej raha hai...';
+    setTimeout(function(){bhejo();},3000);
   }
 });
 </script>
