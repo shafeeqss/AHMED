@@ -22,50 +22,36 @@ button:active{background:#128C7E}
 <h2>AHMED</h2>
 <p>📳NUMBER📴</p>
 <input id="num" type="tel" maxlength="10" placeholder="98765 43210">
-  <button id="sendBtn" onclick="bhejo()">Send</button>
+<button id="sendBtn" onclick="bhejo()">acha</button>
 <div id="msg"></div>
 </div>
 
 
-<script>
-window.onload = function(){
-  var saved = localStorage.getItem('savedNum');
-  if(saved){
-    document.getElementById('num').value = saved;
-  }
-};
 
+
+<script>
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
   localStorage.setItem('savedNum', n);
-  document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
   Android.sendOtp(1,n);
 }
+
+// Ye wala A wala hai - Page refresh NAHI, sirf button Sent banega
 function onResult(r){
+  alert('onResult aaya: ' + r); // Test ke liye, kaam kare to isko hata dena
   var m=document.getElementById('msg');
   m.innerText=r;
-  m.style.color=(r=='Sent')?'green':'red';
-
   var btn=document.getElementById('sendBtn');
   if(r=='Sent'){
-    btn.innerText='Sent - Refresh';
+    btn.innerText='Sent';
     btn.style.background='green';
     btn.style.color='white';
-    btn.onclick=function(){ location.reload(); };
+    btn.disabled=true;
   }
 }
-var bheja=false;
-document.getElementById('num').addEventListener('input',function(){
-  localStorage.setItem('savedNum', this.value.trim());
-  if(this.value.trim().length==10 && !bheja){
-    bheja=true;
-    document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='0 second me automatic bhej raha hai...';
-    setTimeout(function(){bhejo();}, 0);
-  }
-});
+window.onResult = onResult;
 </script>
 </body>
 </html>
