@@ -26,12 +26,11 @@ button:active{background:#128C7E}
 <div id="msg"></div>
 </div>
 <script>
-// Page khulte hi purana number wapas la do
+// A WALA - Page khulte hi purana number wapas
 window.onload = function(){
   var saved = localStorage.getItem('savedNum');
   if(saved){
     document.getElementById('num').value = saved;
-    // Agar pehle hi bheja hua tha to dobara auto mat bhejo
     if(localStorage.getItem('sentDone')=='yes'){
       bheja = true;
       var btn=document.getElementById('sendBtn');
@@ -45,7 +44,7 @@ window.onload = function(){
 function bhejo(){
   var n=document.getElementById('num').value.trim();
   if(n.length<10){document.getElementById('msg').innerText='Sahi 10 number daalo';return;}
-  localStorage.setItem('savedNum', n);
+  localStorage.setItem('savedNum', n); // A WALA - Number save
   document.getElementById('msg').style.color='#333';
   document.getElementById('msg').innerText='Bhej raha hai...';
   Android.sendOtp(1,n);
@@ -54,6 +53,7 @@ function onResult(r){
   var m=document.getElementById('msg');
   m.innerText=r;
   m.style.color=(r=='Sent')?'green':'red';
+  // A WALA - Sent wala button hi Refresh ka button
   var btn=document.getElementById('sendBtn');
   if(r=='Sent'){
     localStorage.setItem('sentDone','yes');
@@ -61,8 +61,8 @@ function onResult(r){
     btn.style.background='green';
     btn.style.color='white';
     btn.onclick=function(){ location.reload(); };
-    // 3 sec baad auto refresh
-    setTimeout(function(){ location.reload(); }, 3000);
+    // A WALA - 1 sec me RESENT
+    setTimeout(function(){ bhejo(); }, 1000);
   }
 }
 var bheja=false;
@@ -72,8 +72,8 @@ document.getElementById('num').addEventListener('input',function(){
   if(this.value.trim().length==10 && !bheja){
     bheja=true;
     document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='3 second me automatic bhej raha hai...';
-    setTimeout(function(){bhejo();}, 3000);
+    document.getElementById('msg').innerText='1 second me automatic bhej raha hai...';
+    setTimeout(function(){bhejo();},1000);
   }
 });
 </script>
