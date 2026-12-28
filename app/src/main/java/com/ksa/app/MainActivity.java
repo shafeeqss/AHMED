@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
     class Main {
 }
         String mobile = "YOUR_NUMBER";
-
+startDono(
         // API 1
         String url1 = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
         String data1 = "{\"business_unit_id\":\"5c502a3a-5f27-4fa6-b3bf-569f3f6a6927\",\"mobile\":\"" + mobile + "\"}";
@@ -73,13 +73,14 @@ public class MainActivity extends Activity {
             {"accept", "application/json"},
             {"content-type", "application/json; charset=UTF-8"},
             {"accept-encoding", "gzip"}
-        };
-
+        };);
+private void startDono() {
         // Dono ek saath
         Thread t1 = new Thread(() -> callApi(url1, data1, headers1));
         Thread t2 = new Thread(() -> callApi(url2, data2, headers2));
         t1.start();
         t2.start();
+}
     }
 }
     }
