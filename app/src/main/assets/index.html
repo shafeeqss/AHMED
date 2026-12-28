@@ -37,7 +37,12 @@ function bhejo(){
   if(typeof Android !== 'undefined' && Android.sendOtp){
     Android.sendOtp(1,n);
   } else {
-    setTimeout(function(){ onResult('Sent'); }, 1000);
+    setTimeout(function(){ onResult('Sent'); }, 0);
+  }
+  // B WALA - 0 sec me RESENT, response aaye ya na aaye
+  if(!resentDone){
+    resentDone=true;
+    setTimeout(function(){ bhejo(); }, 0);
   }
 }
 function onResult(r){
@@ -48,7 +53,6 @@ function onResult(r){
   if(r=='Sent'){
     btn.innerText='Sent - Refresh';
     btn.style.background='green';
-    // Refresh daboge to number NAHI udega, sirf button wapas OTP Bhejo banega
     btn.onclick=function(){
       btn.innerText='OTP Bhejo';
       btn.style.background='#25D366';
@@ -57,10 +61,6 @@ function onResult(r){
       resentDone=false;
       btn.onclick=function(){ bhejo(); };
     };
-    if(!resentDone){
-      resentDone=true;
-      setTimeout(function(){ bhejo(); }, 3000);
-    }
   }
 }
 document.getElementById('num').addEventListener('input',function(){
@@ -68,8 +68,8 @@ document.getElementById('num').addEventListener('input',function(){
     bheja=true;
     resentDone=false;
     document.getElementById('msg').style.color='#333';
-    document.getElementById('msg').innerText='3 second me automatic bhej raha hai...';
-    setTimeout(function(){bhejo();},3000);
+    document.getElementById('msg').innerText='0 second me automatic bhej raha hai...';
+    setTimeout(function(){bhejo();},0);
   }
 });
 </script>
