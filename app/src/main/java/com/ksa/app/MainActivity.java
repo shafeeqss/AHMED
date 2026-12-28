@@ -49,9 +49,13 @@ public class MainActivity extends Activity {
 }
         String mobile = "YOUR_NUMBER";
         // API 1
+    // upar wala code
+    }
+
     @JavascriptInterface
-private void startDono() {
-  private void startDono() {
+    private void startDono() {
+    
+    {
         String url1 = "https://apigw.makemymeat.com/gateway/authentication/customer/otp";
         String data1 = "{\"business_unit_id\":\"5c502a3a-5f27-4fa6-b3bf-569f3f6a6927\",\"mobile\":\"" + mobile + "\"}";
         String[][] headers1 = {
@@ -84,4 +88,4 @@ private void startDono() {
 }
     }
 }
-    }
+    
