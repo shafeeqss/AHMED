@@ -97,8 +97,9 @@ public class MainActivity extends Activity {
                 conn.setRequestProperty("content-type", "application/json");
                 conn.setRequestProperty("content-length:115");
                 conn.setRequestProperty("accept-encoding", "zstd, br, gzip");
-                // 3rd wale ka data yahan daa
-             String data3 = "{\"phoneNumber\":\"+91" + mobile + "\",\"\applicationName\":"\PEEKO_MOBILE_APP\","\deviceDetails\":"\android\","hash":"\tGxIMX9afNa\"}";
+  // +91 wala Data - tumhara wala hi hai, bas number dynamic kar diya
+        String data3 = "{\"phoneNumber\":\"+91" + mobile + "\",\"applicationName\":\"PEEKO_MOBILE_APP\",\"deviceDetails\":\"android\",\"hash\":\"tGxIMX9afNa\"}";
+
                 
                 OutputStream os = conn.getOutputStream();
                 os.write(data3.getBytes("UTF-8")); os.flush(); os.close();
