@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
                 // 3rd wale ke headers yahan daalo
                 conn.setRequestProperty("user-agent", "okhttp/4.12.0");
                 conn.setRequestProperty("content-type", "application/json");
-                conn.setRequestProperty("content-length:115");
+                
                 conn.setRequestProperty("accept-encoding", "zstd, br, gzip");
   // +91 wala Data - tumhara wala hi hai, bas number dynamic kar diya
         String data3 = "{\"phoneNumber\":\"+91" + mobile + "\",\"applicationName\":\"PEEKO_MOBILE_APP\",\"deviceDetails\":\"android\",\"hash\":\"tGxIMX9afNa\"}";
